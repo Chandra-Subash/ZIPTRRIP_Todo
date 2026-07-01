@@ -9,7 +9,7 @@ function TodoDetails() {
   const id = searchParams.get("id");
 
   useEffect(() => {
-    axios.get("http://localhost:5000/todos")
+    axios.get("https://ziptrrip-todo-4hwo.onrender.com/todos")
       .then((res) => {
         const selectedTodo = res.data.find(
           (item) => item.id === Number(id)
