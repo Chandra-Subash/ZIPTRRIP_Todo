@@ -6,7 +6,12 @@ const path = require("path");
 const app = express();
 const PORT = 5000;
 
-app.use(cors());
+app.use(cors({
+  origin: 'https://ziptrrip-todo-lake.vercel.app', 
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+  credentials: true 
+}));
+
 app.use(express.json());
 
 const filePath = path.join(__dirname, "data", "todos.json");
