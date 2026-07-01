@@ -7,7 +7,7 @@ function TodoList() {
   const [todos, setTodos] = useState([]);
 
   const loadTodos = () => {
-    axios.get("http://localhost:5000/todos")
+    axios.get("https://ziptrrip-todo-4hwo.onrender.com/todos")
       .then((res) => {
         setTodos(res.data);
       });
@@ -18,7 +18,7 @@ function TodoList() {
   }, []);
 
   const addTodo = (title, description) => {
-    axios.post("http://localhost:5000/todos", {
+    axios.post("https://ziptrrip-todo-4hwo.onrender.com/todos", {
       title,
       description
     }).then(() => {
@@ -27,7 +27,7 @@ function TodoList() {
   };
 
   const deleteTodo = (id) => {
-    axios.delete(`http://localhost:5000/todos/${id}`)
+    axios.delete(`https://ziptrrip-todo-4hwo.onrender.com/todos/${id}`)
       .then(() => {
         loadTodos();
       });
